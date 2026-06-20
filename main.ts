@@ -1,10 +1,16 @@
-let list = 0
-input.onPinPressed(TouchPin.P1, function () {
-    list = 0
+input.onGesture(Gesture.Shake, function () {
+    turtle.pen(TurtlePenMode.Up)
+    basic.clearScreen()
 })
-function když_se_dotknu (_: any[], tak: string, _: any[]) {
-	
-}
-basic.forever(function () {
+input.onButtonPressed(Button.A, function () {
+    turtle.turnLeft()
+})
+input.onLogoEvent(TouchButtonEvent.LongPressed, function () {
     turtle.pen(TurtlePenMode.Down)
+})
+input.onLogoEvent(TouchButtonEvent.Pressed, function () {
+    turtle.forward(1)
+})
+input.onButtonPressed(Button.B, function () {
+    turtle.turnRight()
 })
